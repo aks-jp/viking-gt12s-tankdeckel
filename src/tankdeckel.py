@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parametrischer Tankdeckel fuer den Rasentraktor Viking GT 12 S.
 
-Ohne Argumente entstehen Deckel und Testring in der erprobten Groesse (Variante B).
+Ohne Argumente entstehen Deckel und Testring in der erprobten Groesse.
 Beispiel fuer ein anderes Mass:
 
     python src/tankdeckel.py --steg 38.0 --aussen 45.0 --label A --out build
@@ -148,7 +148,7 @@ def main():
                    help="Innen-Durchmesser an den Gewindestegen (Standard: 38.6)")
     p.add_argument("--aussen", type=float, default=45.4,
                    help="Aussen-Durchmesser (Standard: 45.4)")
-    p.add_argument("--label", default="B", help="Kennung im Teil, '' fuer keine")
+    p.add_argument("--label", default="", help="Kennung im Teil, z. B. A (Standard: keine)")
     p.add_argument("--out", type=Path, default=Path("modell"))
     a = p.parse_args()
     if (a.aussen - a.steg) / 2 - STEGTIEFE < 2:
